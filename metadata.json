@@ -1,0 +1,6 @@
+{
+  "name": "Do Your Books - Automated Business Spending & Bookkeeping",
+  "description": "Single-screen automated spending tracker and bookkeeping dashboard for business owners. Ingest receipts, CSVs, and PDFs, visualize categories, add spend rationales, and export monthly reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
