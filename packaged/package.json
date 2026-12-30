@@ -1,0 +1,25 @@
+{
+  "name": "ledgerflow",
+  "private": true,
+  "version": "1.0.0",
+  "description": "LedgerFlow — categorise a bank or card CSV and download a spreadsheet plus one-page spending summary.",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs",
+    "build": "node -e \"console.log('LedgerFlow needs no compile step')\"",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.15.15",
+    "express": "^4.21.2",
+    "multer": "^2.0.2",
+    "papaparse": "^5.5.3",
+    "pdfkit": "^0.17.2",
+    "pg": "^8.16.3",
+    "stripe": "^23.4.0"
+  }
+}
