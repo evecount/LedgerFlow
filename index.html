@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>LedgerFlow — categorise a bank CSV</title>
+    <meta name="description" content="Upload a bank or card CSV, preview spending categories for free, and download a categorised spreadsheet plus a one-page summary for US$9.">
+    <meta name="color-scheme" content="light">
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <p class="eyebrow">LedgerFlow · Eve Count</p>
+        <h1>Turn a bank CSV into a clean spending summary</h1>
+        <p class="lede">Upload a CSV, check the categories, and preview the first 10 rows for free. Pay US$9 once for the full categorised spreadsheet and a one-page PDF. No account, no subscription, no AI. Your file stays in this browser.</p>
+        <ul class="pills">
+          <li>CSV only</li>
+          <li>Stays in your browser</li>
+          <li>US$9 one-time</li>
+        </ul>
+      </header>
+
+      <section class="card" id="upload-card">
+        <h2>1. Upload a CSV</h2>
+        <p>Bank and card exports with Date, Description, and Amount or Debit/Credit columns work best. Dates can be DD/MM/YYYY or YYYY-MM-DD.</p>
+        <form id="upload-form">
+          <label class="drop" id="dropzone">
+            <input id="file-input" name="file" type="file" accept=".csv,text/csv">
+            <strong>Drop a CSV here or click to browse</strong>
+            <span>Images and PDFs are not accepted.</span>
+          </label>
+          <div class="actions">
+            <button class="button" type="submit">Preview categories</button>
+            <button class="button secondary" type="button" id="sample-btn">Try with sample CSV</button>
+          </div>
+        </form>
+        <p class="fineprint">The CSV is read in this browser and is not uploaded to a server. The sample file is labelled sample data and is not your statement.</p>
+        <p class="status" id="status" hidden></p>
+      </section>
+
+      <section class="card hidden" id="map-card">
+        <h2>2. Check column mapping</h2>
+        <p>LedgerFlow auto-detects Date, Description, and Amount or Debit/Credit. Adjust the mapping if a column was missed.</p>
+        <div class="grid" id="mapping-fields"></div>
+        <div class="actions">
+          <button class="button secondary" type="button" id="remap-btn">Apply mapping</button>
+        </div>
+      </section>
+
+      <section class="card hidden" id="preview-card">
+        <h2>3. Free preview</h2>
+        <p class="sample-banner hidden" id="sample-banner">Sample CSV preview. This is labelled sample data, not your bank statement.</p>
+        <p id="preview-note"></p>
+        <div class="totals" id="totals"></div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Description</th>
+                <th>Amount</th>
+                <th>Category</th>
+              </tr>
+            </thead>
+            <tbody id="preview-body"></tbody>
+          </table>
+        </div>
+        <div class="paybox" id="paybox">
+          <div>
+            <h3>Full download · US$9 once</h3>
+            <p>Get every categorised row as a CSV, plus a one-page spending summary PDF with category breakdown, top merchants, and period totals. Pay in this browser so the file is still here when Stripe sends you back.</p>
+          </div>
+          <a class="button" id="pay-btn" href="https://buy.stripe.com/28E3cw3uJalO8K2cxsefC08">Pay US$9 and download</a>
+        </div>
+        <p class="status" id="pay-status" hidden></p>
+      </section>
+
+      <section class="card hidden download-card" id="download-card">
+        <h2>Your full download</h2>
+        <p class="ok" id="download-note">Payment return received. Download the full categorised CSV and the one-page summary.</p>
+        <div class="actions">
+          <button class="button" type="button" id="csv-btn">Download categorised CSV</button>
+          <button class="button secondary" type="button" id="pdf-btn">Download one-page PDF summary</button>
+          <button class="button secondary" type="button" id="print-btn">Print summary</button>
+        </div>
+        <div id="print-summary" class="hidden"></div>
+      </section>
+
+      <footer class="site-footer">
+        <p>Digital downloads are non-refundable once delivered, except in cases of technical error or duplicate charge—email gwen@evecount.com and we'll make it right.</p>
+      </footer>
+    </main>
+    <script src="./app.js"></script>
+  </body>
+</html>
